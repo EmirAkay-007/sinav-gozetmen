@@ -1,0 +1,26 @@
+@* Salon Atama ve Gözetmen Atama ekranlarının ortak üst kısmı *@
+@{
+    var sinavlar = (DataTable)ViewBag.Sinavlar;
+    var s = ViewBag.Sinav as DataRow;
+}
+<form method="get" class="satir">
+    <label>Sınav
+        <select name="sinavId" required>
+            <option value="">Seçin</option>
+            @foreach (DataRow r in sinavlar.Rows)
+            {
+                <option value="@r["SinavId"]" selected="@(object.Equals(s?["SinavId"], r["SinavId"]))">@Bicim.Tarih(r["Tarih"]) @Bicim.Saat(r["BaslangicSaati"]) @r["DersKodu"] (@r["Sube"]) @r["SinavTuru"]</option>
+            }
+        </select>
+    </label>
+    <button>Göster</button>
+</form>
+
+@if (s != null)
+{
+    <div class="ozet">
+        <p><strong>@s["DersKodu"] @s["DersAdi"] (@s["Sube"]), @s["SinavTuru"]</strong></p>
+        <p>@Bicim.Tarih(s["Tarih"]), @(Bicim.Saat(s["BaslangicSaati"]))-@(Bicim.Saat(s["BitisSaati"])). Durum: @s["Durum"]</p>
+        <p>Öğrenci: @s["OgrenciSayisi"]. Atanan kapasite: @s["ToplamKapasite"]. Gözetmen: @s["GozetmenSayisi"] / @s["GerekliGozetmen"]</p>
+    </div>
+}

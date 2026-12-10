@@ -1,0 +1,61 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Gözetmenler";
+    var d = ViewBag.Duzenlenen as DataRow;
+    var bolumler = (DataTable)ViewBag.Bolumler;
+}
+<h1>Gözetmenler</h1>
+
+<form method="post" asp-action="Kaydet" class="satir">
+    <input type="hidden" name="gozetmenId" value="@(d?["GozetmenId"] ?? 0)">
+    <label>Personel no <input name="personelNo" value="@(d?["PersonelNo"])" maxlength="10" required></label>
+    <label>Unvan
+        <select name="unvan">
+            @foreach (var ad in new[] { "Prof. Dr.", "Doç. Dr.", "Dr. Öğr. Üyesi", "Öğr. Gör.", "Arş. Gör." })
+            {
+                <option value="@ad" selected="@(object.Equals(d?["Unvan"], ad))">@ad</option>
+            }
+        </select>
+    </label>
+    <label>Ad soyad <input name="adSoyad" value="@(d?["AdSoyad"])" maxlength="60" required></label>
+    <label>Bölüm
+        <select name="bolumId">
+            @foreach (DataRow b in bolumler.Rows)
+            {
+                <option value="@b["BolumId"]" selected="@(object.Equals(d?["BolumId"], b["BolumId"]))">@b["BolumAdi"]</option>
+            }
+        </select>
+    </label>
+    @if (d == null)
+    {
+        <label>Başlangıç şifresi <input name="sifre" type="password" maxlength="50" autocomplete="new-password" required></label>
+    }
+    <label class="onay"><input name="aktif" type="checkbox" value="true" checked="@(d == null || (bool)d["Aktif"])"> Aktif</label>
+    <button>@(d == null ? "Ekle" : "Güncelle")</button>
+    @if (d != null)
+    {
+        <a asp-action="Index" asp-route-id="">Vazgeç</a>
+    }
+</form>
+
+<table>
+    <thead><tr><th>Personel no</th><th>Ad soyad</th><th>Bölüm</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+        @foreach (DataRow r in Model.Rows)
+        {
+            <tr>
+                <td>@r["PersonelNo"]</td>
+                <td>@r["Unvan"] @r["AdSoyad"]</td>
+                <td>@r["BolumAdi"]</td>
+                <td>@((bool)r["Aktif"] ? "Aktif" : "Pasif")</td>
+                <td class="islem">
+                    <a asp-action="Index" asp-route-id="@r["GozetmenId"]">Düzenle</a>
+                    <form method="post" asp-action="Sil" onsubmit="return confirm('Gözetmen silinsin mi?')">
+                        <input type="hidden" name="gozetmenId" value="@r["GozetmenId"]">
+                        <button class="tehlike">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -14,6 +14,17 @@ public abstract class TemelController : Controller
         _db = db;
     }
 
+    // Salon ve gözetmen atama ekranlarının ortak üst kısmı: sınav listesi ve seçilen sınav
+    protected void SinavBilgisiYukle(int? sinavId)
+    {
+        ViewBag.Sinavlar = _db.Tablo("SELECT * FROM dbo.vw_SinavDetay WHERE Durum <> N'İptal' ORDER BY Tarih, BaslangicSaati");
+        if (sinavId != null)
+        {
+            var secilen = _db.Tablo("SELECT * FROM dbo.vw_SinavDetay WHERE SinavId = @SinavId", ("@SinavId", sinavId));
+            if (secilen.Rows.Count == 1) ViewBag.Sinav = secilen.Rows[0];
+        }
+    }
+
     // İşlemi dener. Veritabanı reddederse mesajı sayfanın üstünde gösterir.
     // TempData: yönlendirmeden sonraki ilk sayfada okunup silinen geçici bilgi.
     protected bool Dene(Action islem, string basariMesaji)

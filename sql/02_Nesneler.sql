@@ -536,5 +536,47 @@ BEGIN
     ORDER BY ToplamDakika DESC, g.AdSoyad;
 END
 GO
-PRINT N'02 tamam: 6 fonksiyon, 1 view, 6 trigger, 10 stored procedure oluşturuldu.';
+
+-- SP 11 (Ekran 2): Gözetmeni ve giriş hesabını birlikte ekler.
+-- Transaction: ikisi birden eklenir ya da hiçbiri eklenmez.
+CREATE OR ALTER PROCEDURE dbo.sp_GozetmenEkle
+    @PersonelNo nvarchar(10), @AdSoyad nvarchar(60), @Unvan nvarchar(20),
+    @BolumId int, @Aktif bit, @Sifre nvarchar(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;   -- hata olursa transaction tamamen geri alınır
+
+    IF ISNULL(LEN(@Sifre), 0) < 6
+        THROW 50000, N'Başlangıç şifresi en az 6 karakter olmalıdır.', 1;
+
+    DECLARE @Tuz uniqueidentifier = NEWID();
+
+    BEGIN TRANSACTION;
+        INSERT INTO dbo.Gozetmen (PersonelNo, AdSoyad, Unvan, BolumId, Aktif)
+        VALUES (@PersonelNo, @AdSoyad, @Unvan, @BolumId, @Aktif);
+
+        INSERT INTO dbo.Kullanici (KullaniciAdi, SifreTuz, SifreHash, Rol, GozetmenId)
+        VALUES (LOWER(@PersonelNo), @Tuz, HASHBYTES('SHA2_256', CONCAT(@Sifre, @Tuz)), N'Gozetmen', SCOPE_IDENTITY());
+    COMMIT TRANSACTION;
+END
+GO
+
+-- SP 12 (Ekran 2): Gözetmeni hesabı ve izinleriyle siler.
+-- Görevi, log kaydı veya sorumlu olduğu ders varsa FOREIGN KEY reddeder ve hiçbir şey silinmez.
+CREATE OR ALTER PROCEDURE dbo.sp_GozetmenSil
+    @GozetmenId int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRANSACTION;
+        DELETE FROM dbo.Kullanici    WHERE GozetmenId = @GozetmenId;
+        DELETE FROM dbo.GozetmenIzin WHERE GozetmenId = @GozetmenId;
+        DELETE FROM dbo.Gozetmen     WHERE GozetmenId = @GozetmenId;
+    COMMIT TRANSACTION;
+END
+GO
+PRINT N'02 tamam: 6 fonksiyon, 1 view, 6 trigger, 12 stored procedure oluşturuldu.';
 GO

@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Gözetmen Atama";
+    var sinav = ViewBag.Sinav as DataRow;
+    var atananlar = ViewBag.Atananlar as DataTable;
+    var adaylar = ViewBag.Adaylar as DataTable;
+    bool hepsi = ViewBag.Hepsi;
+    // Gizli form alanına yazılacak metin ("true" / "false")
+    string hepsiMetin = hepsi ? "true" : "false";
+}
+<h1>Gözetmen Atama ve Değiştirme</h1>
+<partial name="_SinavSec" />
+
+@if (sinav != null && atananlar != null && adaylar != null)
+{
+    <h2>Atanan gözetmenler</h2>
+    if (atananlar.Rows.Count == 0)
+    {
+        <p>Henüz gözetmen atanmadı.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>Gözetmen</th><th></th></tr></thead>
+            <tbody>
+                @foreach (DataRow r in atananlar.Rows)
+                {
+                    <tr>
+                        <td>@r["Unvan"] @r["AdSoyad"]</td>
+                        <td class="islem">
+                            @if (adaylar.Rows.Count > 0)
+                            {
+                                <form method="post" asp-action="Degistir">
+                                    <input type="hidden" name="sinavId" value="@sinav["SinavId"]">
+                                    <input type="hidden" name="eskiGozetmenId" value="@r["GozetmenId"]">
+                                    <input type="hidden" name="hepsi" value="@hepsiMetin">
+                                    <select name="yeniGozetmenId" aria-label="Yeni gözetmen">
+                                        @foreach (DataRow a in adaylar.Rows)
+                                        {
+                                            <option value="@a["GozetmenId"]">@a["Unvan"] @a["AdSoyad"]</option>
+                                        }
+                                    </select>
+                                    <button class="kucuk">Değiştir</button>
+                                </form>
+                            }
+                            <form method="post" asp-action="Kaldir">
+                                <input type="hidden" name="sinavId" value="@sinav["SinavId"]">
+                                <input type="hidden" name="gozetmenId" value="@r["GozetmenId"]">
+                                <input type="hidden" name="hepsi" value="@hepsiMetin">
+                                <button class="tehlike">Kaldır</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <h2>@(hepsi ? "Bütün gözetmenler" : "Uygun gözetmenler")</h2>
+    <p>
+        @if (hepsi)
+        {
+            <a asp-action="Index" asp-route-sinavId="@sinav["SinavId"]">Yalnızca uygun olanları göster</a>
+        }
+        else
+        {
+            <a asp-action="Index" asp-route-sinavId="@sinav["SinavId"]" asp-route-hepsi="true">Uygun olmayanları da göster</a>
+        }
+    </p>
+    if (adaylar.Rows.Count == 0)
+    {
+        <p>Listelenecek gözetmen yok.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>Gözetmen</th><th>Bölüm</th><th class="sayi">Dönemlik görev (dk)</th><th></th></tr></thead>
+            <tbody>
+                @foreach (DataRow r in adaylar.Rows)
+                {
+                    <tr>
+                        <td>@r["Unvan"] @r["AdSoyad"]</td>
+                        <td>@r["BolumAdi"]</td>
+                        <td class="sayi">@r["DonemDakika"]</td>
+                        <td class="islem">
+                            <form method="post" asp-action="Ata">
+                                <input type="hidden" name="sinavId" value="@sinav["SinavId"]">
+                                <input type="hidden" name="gozetmenId" value="@r["GozetmenId"]">
+                                <input type="hidden" name="hepsi" value="@hepsiMetin">
+                                <button class="kucuk">Ata</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

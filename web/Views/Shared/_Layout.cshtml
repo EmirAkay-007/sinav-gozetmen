@@ -13,7 +13,13 @@
         @if (User.IsInRole("Koordinator"))
         {
             <nav>
+                <a asp-controller="Sinav" asp-action="Index">Sınavlar</a>
+                <a asp-controller="SalonAtama" asp-action="Index">Salon Atama</a>
+                <a asp-controller="GozetmenAtama" asp-action="Index">Gözetmen Atama</a>
+                <a asp-controller="Donem" asp-action="Index" asp-route-id="">Dönemler</a>
+                <a asp-controller="Ders" asp-action="Index" asp-route-id="">Dersler</a>
                 <a asp-controller="Salon" asp-action="Index" asp-route-id="">Salonlar</a>
+                <a asp-controller="Gozetmen" asp-action="Index" asp-route-id="">Gözetmenler</a>
             </nav>
         }
         @if (User.IsInRole("Gozetmen"))
@@ -38,6 +44,10 @@
         @if (TempData["Basari"] is string basari)
         {
             <p class="mesaj basari" role="status">@basari</p>
+        }
+        @if (TempData["Uyari"] is string uyari)
+        {
+            <p class="mesaj uyari" role="status">@uyari</p>
         }
         @RenderBody()
     </main>

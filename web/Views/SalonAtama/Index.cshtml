@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Salon Atama";
+    var sinav = ViewBag.Sinav as DataRow;
+    var atananlar = ViewBag.Atananlar as DataTable;
+    var uygunlar = ViewBag.Uygunlar as DataTable;
+}
+<h1>Salon Atama</h1>
+<partial name="_SinavSec" />
+
+@if (sinav != null && atananlar != null && uygunlar != null)
+{
+    <h2>Atanan salonlar</h2>
+    if (atananlar.Rows.Count == 0)
+    {
+        <p>Henüz salon atanmadı.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>Bina</th><th>Salon</th><th class="sayi">Kapasite</th><th></th></tr></thead>
+            <tbody>
+                @foreach (DataRow r in atananlar.Rows)
+                {
+                    <tr>
+                        <td>@r["Bina"]</td>
+                        <td>@r["SalonAdi"]</td>
+                        <td class="sayi">@r["Kapasite"]</td>
+                        <td class="islem">
+                            <form method="post" asp-action="Kaldir">
+                                <input type="hidden" name="sinavId" value="@sinav["SinavId"]">
+                                <input type="hidden" name="salonId" value="@r["SalonId"]">
+                                <button class="tehlike">Kaldır</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <h2>Bu saatte boş olan salonlar</h2>
+    if (uygunlar.Rows.Count == 0)
+    {
+        <p>Uygun salon yok.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>Bina</th><th>Salon</th><th class="sayi">Kat</th><th class="sayi">Kapasite</th><th></th></tr></thead>
+            <tbody>
+                @foreach (DataRow r in uygunlar.Rows)
+                {
+                    <tr>
+                        <td>@r["Bina"]</td>
+                        <td>@r["SalonAdi"]</td>
+                        <td class="sayi">@r["Kat"]</td>
+                        <td class="sayi">@r["Kapasite"]</td>
+                        <td class="islem">
+                            <form method="post" asp-action="Ata">
+                                <input type="hidden" name="sinavId" value="@sinav["SinavId"]">
+                                <input type="hidden" name="salonId" value="@r["SalonId"]">
+                                <button class="kucuk">Ata</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

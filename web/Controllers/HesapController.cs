@@ -61,5 +61,5 @@ public class HesapController : TemelController
     public IActionResult Yetkisiz() => View();
 
     private IActionResult RoleGoreYonlendir(bool koordinator) =>
-        koordinator ? RedirectToAction("Index", "Salon") : RedirectToAction("Index", "Gorevlerim");
+        koordinator ? RedirectToAction("Index", "Sinav") : RedirectToAction("Index", "Gorevlerim");
 }

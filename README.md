@@ -4,7 +4,7 @@
 
 **Database Management Systems term project · Atatürk University · Fall 2026** · ASP.NET Core MVC (.NET 10) · SQL Server 2022
 
-> Work in progress: the database is complete and its rule tests pass; the web application has login, rooms and the proctor's task list so far.
+> Work in progress: the database is complete and its rule tests pass; the web application has login, definitions, exams, room and proctor assignment; leave days and reports come next.
 
 ## Layout
 

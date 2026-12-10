@@ -1,0 +1,82 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Sınavlar";
+    var donemler = (DataTable)ViewBag.Donemler;
+    var dersler = (DataTable)ViewBag.Dersler;
+}
+<h1>Sınav Yönetimi</h1>
+
+<form method="post" asp-action="Olustur" class="satir">
+    <label>Dönem
+        <select name="donemId" required>
+            <option value="">Seçin</option>
+            @foreach (DataRow r in donemler.Rows)
+            {
+                <option value="@r["DonemId"]">@r["AkademikYil"] @r["Donem"]</option>
+            }
+        </select>
+    </label>
+    <label>Ders
+        <select name="dersId" required>
+            <option value="">Seçin</option>
+            @foreach (DataRow r in dersler.Rows)
+            {
+                <option value="@r["DersId"]">@r["DersKodu"] @r["DersAdi"] (@r["Sube"])</option>
+            }
+        </select>
+    </label>
+    <label>Tür
+        <select name="sinavTuru">
+            <option>Vize</option>
+            <option>Final</option>
+            <option>Bütünleme</option>
+        </select>
+    </label>
+    <label>Tarih <input name="tarih" type="date" required></label>
+    <label>Başlangıç <input name="baslangicSaati" type="time" required></label>
+    <label>Süre (dk) <input name="sureDakika" type="number" required></label>
+    <label>Öğrenci <input name="ogrenciSayisi" type="number" required></label>
+    <button>Taslak oluştur</button>
+</form>
+
+<div class="kaydir">
+<table>
+    <thead>
+        <tr><th>Tarih</th><th>Saat</th><th>Ders</th><th>Tür</th><th class="sayi">Öğrenci</th><th class="sayi">Kapasite</th><th class="sayi">Gözetmen</th><th>Durum</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (DataRow r in Model.Rows)
+        {
+            string durum = (string)r["Durum"];
+            <tr class="@(durum == "İptal" ? "iptal" : "")">
+                <td>@Bicim.Tarih(r["Tarih"])</td>
+                <td>@(Bicim.Saat(r["BaslangicSaati"]))-@(Bicim.Saat(r["BitisSaati"]))</td>
+                <td>@r["DersKodu"] @r["DersAdi"] (@r["Sube"])</td>
+                <td>@r["SinavTuru"]</td>
+                <td class="sayi">@r["OgrenciSayisi"]</td>
+                <td class="sayi"><span class="@(durum != "İptal" && (int)r["SalonEksik"] == 1 ? "eksik" : "")">@r["ToplamKapasite"]</span></td>
+                <td class="sayi"><span class="@(durum != "İptal" && (int)r["GozetmenEksik"] == 1 ? "eksik" : "")">@r["GozetmenSayisi"] / @r["GerekliGozetmen"]</span></td>
+                <td>@durum</td>
+                <td class="islem">
+                    @if (durum != "İptal")
+                    {
+                        <a asp-controller="SalonAtama" asp-action="Index" asp-route-sinavId="@r["SinavId"]">Salon</a>
+                        <a asp-controller="GozetmenAtama" asp-action="Index" asp-route-sinavId="@r["SinavId"]">Gözetmen</a>
+                        if (durum == "Taslak")
+                        {
+                            <form method="post" asp-action="Kesinlestir">
+                                <input type="hidden" name="sinavId" value="@r["SinavId"]">
+                                <button class="kucuk">Kesinleştir</button>
+                            </form>
+                        }
+                        <form method="post" asp-action="Iptal" onsubmit="return confirm('Sınav iptal edilsin mi? Atamaları kaldırılır ve geri alınamaz.')">
+                            <input type="hidden" name="sinavId" value="@r["SinavId"]">
+                            <button class="tehlike">İptal et</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

@@ -18,8 +18,8 @@ else
             @foreach (DataRow r in Model.Rows)
             {
                 <tr>
-                    <td>@(((DateTime)r["Tarih"]).ToString("dd.MM.yyyy"))</td>
-                    <td>@(((TimeSpan)r["BaslangicSaati"]).ToString(@"hh\:mm"))-@(((TimeSpan)r["BitisSaati"]).ToString(@"hh\:mm"))</td>
+                    <td>@Bicim.Tarih(r["Tarih"])</td>
+                    <td>@(Bicim.Saat(r["BaslangicSaati"]))-@(Bicim.Saat(r["BitisSaati"]))</td>
                     <td>@r["DersKodu"] @r["DersAdi"]</td>
                     <td>@r["SinavTuru"]</td>
                     <td>@(r["Salonlar"] is DBNull ? "Henüz atanmadı" : r["Salonlar"])</td>

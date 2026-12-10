@@ -52,6 +52,7 @@ public class Db
 
         return hata.Number switch
         {
+            515 => "Zorunlu bir alan boş bırakıldı.",
             2601 or 2627 => "Aynı bilgilerle bir kayıt zaten var.",
             547 when hata.Message.Contains("CHECK") => "Girilen değer izin verilen aralıkta değil.",
             547 => "Bu kayıt başka kayıtlarda kullanıldığı için işlem yapılamaz.",

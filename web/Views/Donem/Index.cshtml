@@ -1,0 +1,48 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Akademik Dönemler";
+    var d = ViewBag.Duzenlenen as DataRow;
+}
+<h1>Akademik Dönemler</h1>
+
+<form method="post" asp-action="Kaydet" class="satir">
+    <input type="hidden" name="donemId" value="@(d?["DonemId"] ?? 0)">
+    <label>Akademik yıl <input name="akademikYil" value="@(d?["AkademikYil"])" maxlength="9" placeholder="2026-2027" required></label>
+    <label>Dönem
+        <select name="donem">
+            @foreach (var ad in new[] { "Güz", "Bahar", "Yaz" })
+            {
+                <option value="@ad" selected="@(object.Equals(d?["Donem"], ad))">@ad</option>
+            }
+        </select>
+    </label>
+    <label>Başlangıç <input name="baslangicTarihi" type="date" value="@Bicim.TarihKutusu(d?["BaslangicTarihi"])" required></label>
+    <label>Bitiş <input name="bitisTarihi" type="date" value="@Bicim.TarihKutusu(d?["BitisTarihi"])" required></label>
+    <button>@(d == null ? "Ekle" : "Güncelle")</button>
+    @if (d != null)
+    {
+        <a asp-action="Index" asp-route-id="">Vazgeç</a>
+    }
+</form>
+
+<table>
+    <thead><tr><th>Akademik yıl</th><th>Dönem</th><th>Başlangıç</th><th>Bitiş</th><th></th></tr></thead>
+    <tbody>
+        @foreach (DataRow r in Model.Rows)
+        {
+            <tr>
+                <td>@r["AkademikYil"]</td>
+                <td>@r["Donem"]</td>
+                <td>@Bicim.Tarih(r["BaslangicTarihi"])</td>
+                <td>@Bicim.Tarih(r["BitisTarihi"])</td>
+                <td class="islem">
+                    <a asp-action="Index" asp-route-id="@r["DonemId"]">Düzenle</a>
+                    <form method="post" asp-action="Sil" onsubmit="return confirm('Dönem silinsin mi?')">
+                        <input type="hidden" name="donemId" value="@r["DonemId"]">
+                        <button class="tehlike">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

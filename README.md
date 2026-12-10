@@ -4,7 +4,7 @@
 
 **Database Management Systems term project · Atatürk University · Fall 2026** · ASP.NET Core MVC (.NET 10) · SQL Server 2022
 
-> Work in progress: the database and all seven screens are in place; the report and the submission package come next.
+> Work in progress: the database and all seven screens are in place; the submission package comes next.
 
 ## Layout
 
@@ -16,6 +16,8 @@
 | `sql/04_KuralTestleri.sql` | Tests for rules K6–K11: a violation and a valid case for each |
 | `web/` | ASP.NET Core MVC application; it calls the database objects and shows their messages |
 | `docs/ER_Diyagrami.png` | ER diagram |
+| `docs/Proje_Raporu.docx` | Project report (Turkish) |
+| `Benioku.txt` | Setup notes and test users (Turkish) |
 
 ## Run
 

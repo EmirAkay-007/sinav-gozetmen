@@ -1,0 +1,42 @@
+/* Sade tek dosya stil. İnternet gerektirmez: dış font veya kütüphane yok. */
+:root {
+    --lacivert: #0b1f4b;
+    --cizgi: #cfd8e8;
+    --zemin: #f5f7fb;
+    --metin: #17233f;
+    --kirmizi: #a3261c;
+    --yesil: #1d6b3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--metin); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 10px 24px; background: var(--lacivert); color: #fff; }
+.marka { font: 600 20px Georgia, serif; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+header a { color: #fff; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+header a:hover { border-bottom-color: #f2b544; }
+.cikis { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 16px; font: 600 26px Georgia, serif; }
+a { color: #1b3f8b; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--cizgi); }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--cizgi); text-align: left; }
+th { background: #e8edf6; font-weight: 600; }
+.sayi { text-align: right; font-variant-numeric: tabular-nums; }
+.islem { text-align: right; white-space: nowrap; }
+.islem form { display: inline-block; margin-left: 12px; }
+form.satir { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 16px; margin-bottom: 20px; background: #fff; border: 1px solid var(--cizgi); }
+form.dikey { display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-size: 14px; }
+label.onay { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+input, select { padding: 7px 9px; border: 1px solid #9fb0cc; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+input[type=number] { width: 110px; }
+button { padding: 8px 16px; border: 1px solid var(--lacivert); border-radius: 4px; background: var(--lacivert); color: #fff; font: inherit; cursor: pointer; }
+button:hover { background: #16306b; }
+button.ikincil { padding: 4px 12px; border-color: #a9bee6; background: transparent; }
+button.tehlike { padding: 4px 12px; border-color: var(--kirmizi); background: #fff; color: var(--kirmizi); }
+button.tehlike:hover { background: #fbeceb; }
+:focus-visible { outline: 3px solid #f2b544; outline-offset: 1px; }
+.mesaj { margin: 0 0 16px; padding: 10px 14px; border: 1px solid; border-radius: 4px; background: #fff; }
+.mesaj.hata { color: var(--kirmizi); background: #fbeceb; }
+.mesaj.basari { color: var(--yesil); background: #eaf5ee; }
+.giris { max-width: 360px; margin: 48px auto; padding: 24px; background: #fff; border: 1px solid var(--cizgi); }

@@ -1,0 +1,46 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Salonlar";
+    // Düzenlenen salon varsa form onun değerleriyle dolar, yoksa boş (yeni kayıt) açılır
+    var d = ViewBag.Duzenlenen as DataRow;
+}
+<h1>Salonlar</h1>
+
+<form method="post" asp-action="Kaydet" class="satir">
+    <input type="hidden" name="salonId" value="@(d?["SalonId"] ?? 0)">
+    <label>Salon adı <input name="salonAdi" value="@(d?["SalonAdi"])" maxlength="20" required></label>
+    <label>Bina <input name="bina" value="@(d?["Bina"])" maxlength="40" required></label>
+    <label>Kat <input name="kat" type="number" value="@(d?["Kat"] ?? 0)" required></label>
+    <label>Kapasite <input name="kapasite" type="number" value="@(d?["Kapasite"])" required></label>
+    <label class="onay"><input name="aktif" type="checkbox" value="true" checked="@(d == null || (bool)d["Aktif"])"> Aktif</label>
+    <button>@(d == null ? "Ekle" : "Güncelle")</button>
+    @if (d != null)
+    {
+        <a asp-action="Index" asp-route-id="">Vazgeç</a>
+    }
+</form>
+
+<table>
+    <thead>
+        <tr><th>Bina</th><th>Salon</th><th class="sayi">Kat</th><th class="sayi">Kapasite</th><th>Durum</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (DataRow r in Model.Rows)
+        {
+            <tr>
+                <td>@r["Bina"]</td>
+                <td>@r["SalonAdi"]</td>
+                <td class="sayi">@r["Kat"]</td>
+                <td class="sayi">@r["Kapasite"]</td>
+                <td>@((bool)r["Aktif"] ? "Aktif" : "Pasif")</td>
+                <td class="islem">
+                    <a asp-action="Index" asp-route-id="@r["SalonId"]">Düzenle</a>
+                    <form method="post" asp-action="Sil" onsubmit="return confirm('Salon silinsin mi?')">
+                        <input type="hidden" name="salonId" value="@r["SalonId"]">
+                        <button class="tehlike">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

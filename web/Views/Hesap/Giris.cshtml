@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Giriş";
+}
+<section class="giris">
+    <h1>Giriş</h1>
+    @if (ViewBag.Hata is string hata)
+    {
+        <p class="mesaj hata" role="alert">@hata</p>
+    }
+    <form method="post" asp-action="Giris" class="dikey">
+        <label>Kullanıcı adı <input name="kullaniciAdi" required autofocus autocomplete="username"></label>
+        <label>Şifre <input name="sifre" type="password" required autocomplete="current-password"></label>
+        <button>Giriş yap</button>
+    </form>
+</section>

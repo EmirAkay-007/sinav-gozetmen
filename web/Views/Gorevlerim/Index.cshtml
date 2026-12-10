@@ -1,0 +1,31 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Görevlerim";
+}
+<h1>Görevlerim</h1>
+
+@if (Model.Rows.Count == 0)
+{
+    <p>Atanmış göreviniz yok.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Tarih</th><th>Saat</th><th>Ders</th><th>Tür</th><th>Salon</th><th>Durum</th></tr>
+        </thead>
+        <tbody>
+            @foreach (DataRow r in Model.Rows)
+            {
+                <tr>
+                    <td>@(((DateTime)r["Tarih"]).ToString("dd.MM.yyyy"))</td>
+                    <td>@(((TimeSpan)r["BaslangicSaati"]).ToString(@"hh\:mm"))-@(((TimeSpan)r["BitisSaati"]).ToString(@"hh\:mm"))</td>
+                    <td>@r["DersKodu"] @r["DersAdi"]</td>
+                    <td>@r["SinavTuru"]</td>
+                    <td>@(r["Salonlar"] is DBNull ? "Henüz atanmadı" : r["Salonlar"])</td>
+                    <td>@r["Durum"]</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

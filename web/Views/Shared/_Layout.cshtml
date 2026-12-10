@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Sınav Gözetmen</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true">
+</head>
+<body>
+    <header>
+        <span class="marka">Sınav Gözetmen</span>
+        @* Menü role göre değişir. Asıl koruma controller'daki [Authorize] satırıdır. *@
+        @if (User.IsInRole("Koordinator"))
+        {
+            <nav>
+                <a asp-controller="Salon" asp-action="Index" asp-route-id="">Salonlar</a>
+            </nav>
+        }
+        @if (User.IsInRole("Gozetmen"))
+        {
+            <nav>
+                <a asp-controller="Gorevlerim" asp-action="Index">Görevlerim</a>
+            </nav>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form method="post" asp-controller="Hesap" asp-action="Cikis" class="cikis">
+                <span>@User.Identity.Name</span>
+                <button class="ikincil">Çıkış</button>
+            </form>
+        }
+    </header>
+    <main>
+        @if (TempData["Hata"] is string hata)
+        {
+            <p class="mesaj hata" role="alert">@hata</p>
+        }
+        @if (TempData["Basari"] is string basari)
+        {
+            <p class="mesaj basari" role="status">@basari</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

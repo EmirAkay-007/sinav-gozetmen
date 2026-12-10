@@ -1,0 +1,5 @@
+* text=auto
+# SSMS and sqlcmd run on Windows: keep CRLF in the working copy
+*.sql text eol=crlf
+*.png binary
+*.docx binary

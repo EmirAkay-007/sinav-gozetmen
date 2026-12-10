@@ -1,0 +1,25 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Local settings
+appsettings.Local.json
+.env
+
+# SQL Server files (the scripts in sql/ rebuild the database)
+*.mdf
+*.ldf
+*.bak
+
+# Submission package
+*.zip
+*.rar
+
+# OS
+Thumbs.db
+desktop.ini
+~$*

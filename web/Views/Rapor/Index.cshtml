@@ -1,0 +1,79 @@
+@model DataTable
+@{
+    ViewData["Title"] = "Raporlar";
+    string rapor = ViewBag.Rapor;
+    string baslik = ViewBag.Baslik;
+    var sutunlar = ((string Kolon, string Baslik)[])ViewBag.Sutunlar;
+    var sekmeler = new[] { ("Gorev", "Görev çizelgesi"), ("Salon", "Salon doluluk"), ("Ozet", "Gözetmen özeti"), ("Eksik", "Eksik sınavlar"), ("Log", "Kayıtlar ve uyarılar") };
+}
+<h1>Raporlar</h1>
+<div class="sekmeler">
+    @foreach (var (ad, yazi) in sekmeler)
+    {
+        <a asp-action="@ad" class="@(ad == rapor ? "secili" : "")">@yazi</a>
+    }
+</div>
+
+@if (rapor == "Gorev")
+{
+    <form method="get" class="satir">
+        <label>Başlangıç <input name="baslangic" type="date" value="@Bicim.TarihKutusu((object?)ViewBag.Baslangic)" required></label>
+        <label>Bitiş <input name="bitis" type="date" value="@Bicim.TarihKutusu((object?)ViewBag.Bitis)" required></label>
+        <button>Göster</button>
+    </form>
+}
+else if (rapor == "Salon")
+{
+    <form method="get" class="satir">
+        <label>Gün <input name="gun" type="date" value="@Bicim.TarihKutusu((object?)ViewBag.Gun)" required></label>
+        <button>Göster</button>
+    </form>
+}
+else if (rapor == "Ozet")
+{
+    var donemler = (DataTable)ViewBag.Donemler;
+    object? seciliDonem = ViewBag.DonemId;
+    <form method="get" class="satir">
+        <label>Dönem
+            <select name="donemId">
+                @foreach (DataRow r in donemler.Rows)
+                {
+                    <option value="@r["DonemId"]" selected="@(object.Equals(seciliDonem, r["DonemId"]))">@r["AkademikYil"] @r["Donem"]</option>
+                }
+            </select>
+        </label>
+        <button>Göster</button>
+    </form>
+}
+
+<h2>@baslik (@Model.Rows.Count kayıt)</h2>
+@if (Model.Rows.Count == 0)
+{
+    <p>Bu seçim için kayıt yok.</p>
+}
+else
+{
+    <div class="kaydir">
+        <table>
+            <thead>
+                <tr>
+                    @foreach (var s in sutunlar)
+                    {
+                        <th class="@(Model.Columns[s.Kolon]!.DataType == typeof(int) ? "sayi" : "")">@s.Baslik</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow r in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var s in sutunlar)
+                        {
+                            <td class="@(r[s.Kolon] is int ? "sayi" : "")">@Bicim.Hucre(r[s.Kolon])</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,6 +1,7 @@
 @model DataTable
 @{
     ViewData["Title"] = "Görevlerim";
+    var izinler = (DataTable)ViewBag.Izinler;
 }
 <h1>Görevlerim</h1>
 
@@ -24,6 +25,39 @@ else
                     <td>@r["SinavTuru"]</td>
                     <td>@(r["Salonlar"] is DBNull ? "Henüz atanmadı" : r["Salonlar"])</td>
                     <td>@r["Durum"]</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>İzin günlerim</h2>
+<form method="post" asp-action="IzinEkle" class="satir">
+    <label>Tarih <input name="tarih" type="date" required></label>
+    <label>Açıklama (isteğe bağlı) <input name="aciklama" maxlength="100"></label>
+    <button>İzin ekle</button>
+</form>
+
+@if (izinler.Rows.Count == 0)
+{
+    <p>Kayıtlı izin gününüz yok.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Tarih</th><th>Açıklama</th><th></th></tr></thead>
+        <tbody>
+            @foreach (DataRow r in izinler.Rows)
+            {
+                <tr>
+                    <td>@Bicim.Tarih(r["Tarih"])</td>
+                    <td>@r["Aciklama"]</td>
+                    <td class="islem">
+                        <form method="post" asp-action="IzinSil" onsubmit="return confirm('İzin günü silinsin mi?')">
+                            <input type="hidden" name="izinId" value="@r["IzinId"]">
+                            <button class="tehlike">Sil</button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>

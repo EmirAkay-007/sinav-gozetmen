@@ -9,4 +9,14 @@ public static class Bicim
 
     // <input type="date"> kutusu değeri bu biçimde ister
     public static string TarihKutusu(object? deger) => deger is DateTime t ? t.ToString("yyyy-MM-dd") : "";
+
+    // Rapor tablolarında hücreyi türüne göre yazar: tarih, tarih ve saat, saat, boş değer
+    public static string Hucre(object deger) => deger switch
+    {
+        DBNull => "-",
+        DateTime t when t.TimeOfDay == TimeSpan.Zero => t.ToString("dd.MM.yyyy"),
+        DateTime t => t.ToString("dd.MM.yyyy HH:mm:ss"),
+        TimeSpan saat => saat.ToString(@"hh\:mm"),
+        _ => deger.ToString() ?? ""
+    };
 }

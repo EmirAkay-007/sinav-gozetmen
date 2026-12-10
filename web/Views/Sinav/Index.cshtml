@@ -42,22 +42,19 @@
 <div class="kaydir">
 <table>
     <thead>
-        <tr><th>Tarih</th><th>Saat</th><th>Ders</th><th>Tür</th><th class="sayi">Öğrenci</th><th class="sayi">Kapasite</th><th class="sayi">Gözetmen</th><th>Durum</th><th></th></tr>
+        <tr><th>Tarih</th><th>Ders</th><th class="sayi">Kapasite / Öğrenci</th><th class="sayi">Gözetmen / Gereken</th><th>Durum</th><th></th></tr>
     </thead>
     <tbody>
         @foreach (DataRow r in Model.Rows)
         {
             string durum = (string)r["Durum"];
             <tr class="@(durum == "İptal" ? "iptal" : "")">
-                <td>@Bicim.Tarih(r["Tarih"])</td>
-                <td>@(Bicim.Saat(r["BaslangicSaati"]))-@(Bicim.Saat(r["BitisSaati"]))</td>
-                <td>@r["DersKodu"] @r["DersAdi"] (@r["Sube"])</td>
-                <td>@r["SinavTuru"]</td>
-                <td class="sayi">@r["OgrenciSayisi"]</td>
-                <td class="sayi"><span class="@(durum != "İptal" && (int)r["SalonEksik"] == 1 ? "eksik" : "")">@r["ToplamKapasite"]</span></td>
+                <td>@Bicim.Tarih(r["Tarih"])<br>@(Bicim.Saat(r["BaslangicSaati"]))-@(Bicim.Saat(r["BitisSaati"]))</td>
+                <td>@r["DersKodu"] @r["DersAdi"] (@r["Sube"])<br>@r["SinavTuru"]</td>
+                <td class="sayi"><span class="@(durum != "İptal" && (int)r["SalonEksik"] == 1 ? "eksik" : "")">@r["ToplamKapasite"] / @r["OgrenciSayisi"]</span></td>
                 <td class="sayi"><span class="@(durum != "İptal" && (int)r["GozetmenEksik"] == 1 ? "eksik" : "")">@r["GozetmenSayisi"] / @r["GerekliGozetmen"]</span></td>
                 <td>@durum</td>
-                <td class="islem">
+                <td class="islem sar">
                     @if (durum != "İptal")
                     {
                         <a asp-controller="SalonAtama" asp-action="Index" asp-route-sinavId="@r["SinavId"]">Salon</a>

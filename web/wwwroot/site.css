@@ -15,7 +15,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 header a { color: #fff; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 header a:hover { border-bottom-color: #f2b544; }
 .cikis { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 h1 { margin: 0 0 16px; font: 600 26px Georgia, serif; }
 a { color: #1b3f8b; }
 table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--cizgi); }
@@ -46,6 +46,11 @@ button.tehlike:hover { background: #fbeceb; }
 h2 { margin: 24px 0 10px; font: 600 19px Georgia, serif; }
 select { max-width: 340px; }
 button.kucuk { padding: 4px 12px; }
+.islem.sar { white-space: normal; }
+.islem.sar form { margin: 2px 0 2px 8px; }
+.sekmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.sekmeler a { padding: 6px 12px; border: 1px solid var(--cizgi); border-radius: 4px; background: #fff; text-decoration: none; }
+.sekmeler a.secili { background: var(--lacivert); border-color: var(--lacivert); color: #fff; }
 .iptal td { color: #5d6880; }
 .eksik { color: var(--kirmizi); font-weight: 600; }
 .giris { max-width: 360px; margin: 48px auto; padding: 24px; background: #fff; border: 1px solid var(--cizgi); }

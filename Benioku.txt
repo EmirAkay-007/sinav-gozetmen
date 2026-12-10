@@ -25,6 +25,7 @@ KLASÖRLER
   sql\    Veritabanını kuran ve test eden dosyalar
   web\    Web uygulaması
   docs\   Proje raporu (Word) ve ER diyagramı
+  veritabani\  Hazır veritabanı yedeği (SinavGozetmenDB.bak)
 
 1) VERİTABANINI KURMA
   SQL Server Management Studio'da sql klasöründeki dosyaları sırayla açıp
@@ -33,6 +34,10 @@ KLASÖRLER
     02_Nesneler.sql        Fonksiyon, view, trigger ve stored procedure
     03_OrnekVeri.sql       Örnek kayıtlar
     04_KuralTestleri.sql   K6-K11 testleri (bütün satırlarda GEÇTİ beklenir)
+
+  Alternatif: SSMS'te Databases > Restore Database > Device ile
+  veritabani\SinavGozetmenDB.bak yedeğini geri yükleyin (SQL Server 2022
+  veya üzeri). Yedekte ER diyagramı da vardır (Database Diagrams).
 
   DİKKAT: 01_Tablolar.sql, SinavGozetmenDB adlı veritabanı varsa onu siler
   ve baştan kurar.

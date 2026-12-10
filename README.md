@@ -4,8 +4,6 @@
 
 **Database Management Systems term project · Atatürk University · Fall 2026** · ASP.NET Core MVC (.NET 10) · SQL Server 2022
 
-> Work in progress: the database and all seven screens are in place; the submission package comes next.
-
 ## Layout
 
 | Path | Content |
